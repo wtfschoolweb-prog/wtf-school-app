@@ -1,0 +1,11 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0d6338"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TF School"><title>TF School</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0d6338}body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}.intro{display:block;max-width:100%;width:min(100vw,56.28vh);width:min(100vw,56.28dvh);margin:auto;position:relative}.intro img{display:block;width:100%;height:auto;max-height:100vh;max-height:100dvh;object-fit:contain}.intro:focus-visible{outline:4px solid #ffd765;outline-offset:-5px}.notice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;padding:9px 14px;background:#fff;color:#193f2a;border-radius:12px;text-align:center;font-size:14px;box-shadow:0 3px 12px #0003}.notice[hidden]{display:none}</style></head><body>
+<a id="intro" class="intro" href="#" aria-label="เริ่มต้นใช้งาน TF School Hub"><img src="intro.jpg" alt="ยินดีต้อนรับสู่ TF School"></a>
+<div id="notice" class="notice" role="status" hidden>กรุณาตั้งค่า URL ของ Hub ในไฟล์ config.js</div>
+<script src="config.js"></script><script>
+const link = document.getElementById('intro');
+let hub = null;
+try { const u = new URL(window.TF_HUB_URL); if (u.protocol === 'https:') hub = u.href; } catch (_) {}
+if (hub) link.href = hub;
+else link.addEventListener('click', e => { e.preventDefault(); document.getElementById('notice').hidden = false; });
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.warn));
+</script></body></html>
